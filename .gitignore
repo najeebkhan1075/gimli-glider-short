@@ -1,0 +1,12 @@
+node_modules/
+remotion/node_modules
+remotion/tmp/
+remotion/out/
+remotion/stills/
+audio/_cache/
+audio/_premaster.wav
+__pycache__/
+*.pyc
+.github/workflows/
+audio/stem_*.wav
+voice/voice_raw135.wav

@@ -1,0 +1,147 @@
+{
+ "full_duration": 67.631583,
+ "sentence_sum_raw": 70.854251,
+ "scale": 0.9545169421097967,
+ "sentences": [
+  {
+   "sentence": "A brand-new jet ran out of fuel at forty-one thousand feet, then landed on a drag strip.",
+   "start": 0.0,
+   "end": 4.711,
+   "duration": 4.711,
+   "words": 17
+  },
+  {
+   "sentence": "On the twenty-third of July, nineteen eighty-three, Air Canada Flight one-four-three flew from Montreal toward Edmonton, with sixty-nine people aboard.",
+   "start": 4.711,
+   "end": 12.448,
+   "duration": 7.737,
+   "words": 20
+  },
+  {
+   "sentence": "Its fuel gauges were blank, so the crew measured the tanks by hand.",
+   "start": 12.448,
+   "end": 15.943,
+   "duration": 3.495,
+   "words": 13
+  },
+  {
+   "sentence": "But this was Air Canada's first metric jet, and they used the pounds number instead of kilograms.",
+   "start": 15.943,
+   "end": 20.455,
+   "duration": 4.513,
+   "words": 17
+  },
+  {
+   "sentence": "The maths matched perfectly.",
+   "start": 20.455,
+   "end": 22.168,
+   "duration": 1.713,
+   "words": 4
+  },
+  {
+   "sentence": "Twenty-two thousand three hundred pounds went in.",
+   "start": 22.168,
+   "end": 24.475,
+   "duration": 2.307,
+   "words": 7
+  },
+  {
+   "sentence": "Twenty-two thousand three hundred kilograms were needed.",
+   "start": 24.475,
+   "end": 26.81,
+   "duration": 2.335,
+   "words": 7
+  },
+  {
+   "sentence": "Halfway there, one engine stopped.",
+   "start": 26.81,
+   "end": 28.665,
+   "duration": 1.854,
+   "words": 5
+  },
+  {
+   "sentence": "Minutes later, the second went silent too.",
+   "start": 28.665,
+   "end": 31.028,
+   "duration": 2.363,
+   "words": 7
+  },
+  {
+   "sentence": "Luckily, Captain Pearson flew gliders for fun.",
+   "start": 31.028,
+   "end": 33.392,
+   "duration": 2.363,
+   "words": 7
+  },
+  {
+   "sentence": "Unluckily, their old runway was now a race track.",
+   "start": 33.392,
+   "end": 36.321,
+   "duration": 2.929,
+   "words": 9
+  },
+  {
+   "sentence": "For seventeen minutes, the huge jet glided while First Officer Quintal remembered the closed Gimli air base.",
+   "start": 36.321,
+   "end": 41.512,
+   "duration": 5.192,
+   "words": 17
+  },
+  {
+   "sentence": "Below, families were watching drag races beside a steel guardrail.",
+   "start": 41.512,
+   "end": 44.781,
+   "duration": 3.268,
+   "words": 10
+  },
+  {
+   "sentence": "It was like parking a falling bus, with no engine and no second try.",
+   "start": 44.781,
+   "end": 48.615,
+   "duration": 3.834,
+   "words": 14
+  },
+  {
+   "sentence": "Too high and too fast, Pearson slipped the jet sideways, a glider trick, to drop onto the strip.",
+   "start": 48.615,
+   "end": 53.043,
+   "duration": 4.428,
+   "words": 18
+  },
+  {
+   "sentence": "The nose wheel folded, sparks flew, and that guardrail helped stop them.",
+   "start": 53.043,
+   "end": 56.481,
+   "duration": 3.438,
+   "words": 12
+  },
+  {
+   "sentence": "All sixty-nine people survived.",
+   "start": 56.481,
+   "end": 58.335,
+   "duration": 1.854,
+   "words": 4
+  },
+  {
+   "sentence": "Canada pushed its fleet fully metric, so mixed units could not strike again.",
+   "start": 58.335,
+   "end": 62.396,
+   "duration": 4.06,
+   "words": 13
+  },
+  {
+   "sentence": "The jet was repaired and flew until two thousand and eight.",
+   "start": 62.396,
+   "end": 65.494,
+   "duration": 3.099,
+   "words": 11
+  },
+  {
+   "sentence": "Its finest landing needed no fuel at all.",
+   "start": 65.494,
+   "end": 67.632,
+   "duration": 2.137,
+   "words": 8
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "duration_s": 67.632,
+ "flash": [
+  141,
+  145
+ ],
+ "fps": 30,
+ "note": "1 hook silent jet over drag strip, 2 Montreal airport boarding, 3 blank gauges dripstick, 4 pounds vs kilograms scales, 5 maths matched fuel hose, 6 engines stop silent, 7 luckily glider/unluckily race track, 8 17-min glide to Gimli, 9 families drag races guardrail, 10 falling bus analogy, 11 sideslip, 12 nose folds sparks guardrail, 13 all survived golden, 14 fully metric hangar, 15 repaired flew to 2008 golden takeoff",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 141
+  },
+  {
+   "id": 2,
+   "a": 141,
+   "b": 373
+  },
+  {
+   "id": 3,
+   "a": 373,
+   "b": 478
+  },
+  {
+   "id": 4,
+   "a": 478,
+   "b": 614
+  },
+  {
+   "id": 5,
+   "a": 614,
+   "b": 804
+  },
+  {
+   "id": 6,
+   "a": 804,
+   "b": 931
+  },
+  {
+   "id": 7,
+   "a": 931,
+   "b": 1090
+  },
+  {
+   "id": 8,
+   "a": 1090,
+   "b": 1245
+  },
+  {
+   "id": 9,
+   "a": 1245,
+   "b": 1343
+  },
+  {
+   "id": 10,
+   "a": 1343,
+   "b": 1458
+  },
+  {
+   "id": 11,
+   "a": 1458,
+   "b": 1591
+  },
+  {
+   "id": 12,
+   "a": 1591,
+   "b": 1694
+  },
+  {
+   "id": 13,
+   "a": 1694,
+   "b": 1750
+  },
+  {
+   "id": 14,
+   "a": 1750,
+   "b": 1872
+  },
+  {
+   "id": 15,
+   "a": 1872,
+   "b": 2029
+  }
+ ]
+}
