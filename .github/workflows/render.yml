@@ -1,0 +1,123 @@
+name: Render Gimli Glider (2K)
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    name: range ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { name: "00", start: "0", end: "101", range: "0-101" }
+          - { name: "01", start: "102", end: "203", range: "102-203" }
+          - { name: "02", start: "204", end: "305", range: "204-305" }
+          - { name: "03", start: "306", end: "407", range: "306-407" }
+          - { name: "04", start: "408", end: "509", range: "408-509" }
+          - { name: "05", start: "510", end: "611", range: "510-611" }
+          - { name: "06", start: "612", end: "713", range: "612-713" }
+          - { name: "07", start: "714", end: "815", range: "714-815" }
+          - { name: "08", start: "816", end: "917", range: "816-917" }
+          - { name: "09", start: "918", end: "1019", range: "918-1019" }
+          - { name: "10", start: "1020", end: "1121", range: "1020-1121" }
+          - { name: "11", start: "1122", end: "1223", range: "1122-1223" }
+          - { name: "12", start: "1224", end: "1325", range: "1224-1325" }
+          - { name: "13", start: "1326", end: "1427", range: "1326-1427" }
+          - { name: "14", start: "1428", end: "1529", range: "1428-1529" }
+          - { name: "15", start: "1530", end: "1631", range: "1530-1631" }
+          - { name: "16", start: "1632", end: "1733", range: "1632-1733" }
+          - { name: "17", start: "1734", end: "1835", range: "1734-1835" }
+          - { name: "18", start: "1836", end: "1937", range: "1836-1937" }
+          - { name: "19", start: "1938", end: "2028", range: "1938-2028" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install dependencies
+        working-directory: remotion
+        run: npm ci
+      - name: Install Chrome Headless Shell
+        working-directory: remotion
+        run: |
+          npx remotion browser ensure
+          BIN=$(find ~/.cache/remotion -name chrome-headless-shell -type f 2>/dev/null | head -1 || true)
+          if [ -n "$BIN" ]; then echo "CHROME_BIN=$BIN" >> "$GITHUB_ENV"; echo "chrome: $BIN"; fi
+      - name: Render frames ${{ matrix.range }} (env mode)
+        working-directory: remotion
+        env:
+          CHUNK_START: ${{ matrix.start }}
+          CHUNK_END: ${{ matrix.end }}
+          SCALE: "1.3333"
+        run: node scripts/render-frames.mjs
+      - name: Upload frames backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.name }}
+          path: remotion/out/frames/
+          retention-days: 7
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Encode range to mp4
+        working-directory: remotion
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          COUNT=$((END - START + 1))
+          ffmpeg -y -v error -framerate 30 -start_number "$START" -i out/frames/%05d.jpeg -frames:v "$COUNT" -c:v libx264 -crf 16 -pix_fmt yuv420p "range-${{ matrix.name }}.mp4"
+          GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 "range-${{ matrix.name }}.mp4" | tr -dc '0-9')
+          echo "range ${{ matrix.range }} encoded, frames=$GOT"
+          test "$GOT" = "$COUNT"
+      - name: Upload range mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: range-${{ matrix.name }}
+          path: remotion/range-${{ matrix.name }}.mp4
+          retention-days: 7
+  stitch:
+    name: stitch + mux + QA
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Check the audio mix exists
+        run: |
+          test -f audio/mix.wav || { echo "ERROR: audio/mix.wav not built yet"; exit 1; }
+      - name: Download all range mp4s
+        uses: actions/download-artifact@v4
+        with:
+          pattern: range-*
+          merge-multiple: true
+          path: ranges
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concatenate, mux audio, QA
+        run: |
+          python3 -m pip install -q numpy pillow
+          ls "$PWD"/ranges/range-*.mp4 | sort | awk '{print "file '\''" $0 "'\''"}' > /tmp/concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/concat.txt -c copy silent.mp4
+          ffmpeg -y -v error -i silent.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k gimli-glider-video.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -show_entries format=duration,size -of default=nw=1 gimli-glider-video.mp4
+          GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 gimli-glider-video.mp4 | tr -dc '0-9')
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 gimli-glider-video.mp4 | tr -dc '0-9')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 gimli-glider-video.mp4 | tr -dc '0-9')
+          echo "exact verify: frames=$GOT (want 2029) size=${W}x${H} (want 1440x2560)"
+          test "$GOT" = "2029" && test "$W" = "1440" && test "$H" = "2560"
+          python3 remotion/scripts/short_qa.py gimli-glider-video.mp4 out/gimli/qa shots.json
+      - name: Upload final mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: gimli-glider-final
+          path: gimli-glider-video.mp4
+          retention-days: 7
